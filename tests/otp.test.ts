@@ -1,14 +1,15 @@
 // Test: Validación segura con OTP para entrega de pedidos
-const { describe, test, beforeEach } = require('node:test');
-const assert = require('node:assert');
+import { describe, test, beforeEach } from 'node:test';
+import assert from 'node:assert';
 
 // Clean Architecture imports
-const GenerateOTP = require('../src/application/use-cases/GenerateOTP');
-const InMemoryOTPRepository = require('../src/infrastructure/repositories/InMemoryOTPRepository');
+import { GenerateOTP } from '../src/application/use-cases/GenerateOTP';
+import { InMemoryOTPRepository } from '../src/infrastructure/repositories/InMemoryOTPRepository';
+import { IOTPRepository } from '../src/domain/repositories/OTPRepository';
 
 // Setup
-let otpRepository;
-let generateOTPUseCase;
+let otpRepository: IOTPRepository;
+let generateOTPUseCase: GenerateOTP;
 
 describe('OTP Generation for Delivery', () => {
   beforeEach(() => {
@@ -31,7 +32,7 @@ describe('OTP Generation for Delivery', () => {
       assert.ok(/^\d+$/.test(otp), 'OTP should contain only digits');
 
       const savedOTP = otpRepository.findByOrderId(orderId);
-      assert.strictEqual(savedOTP.code, otp, 'OTP should be associated with order ID');
+      assert.strictEqual(savedOTP?.code, otp, 'OTP should be associated with order ID');
     });
 
     test('should create OTP with limited validity period', () => {

@@ -6,10 +6,17 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node tests/otp.test.js"
+    "test": "tsx tests/otp.test.ts",
+    "build": "tsc",
+    "type-check": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": ""
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^24.6.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
 }

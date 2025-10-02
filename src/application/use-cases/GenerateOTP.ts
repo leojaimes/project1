@@ -1,12 +1,11 @@
 // Use Case: Generate OTP for Order Delivery
-const OTP = require('../../domain/entities/OTP');
+import { OTP } from '../../domain/entities/OTP';
+import { IOTPRepository } from '../../domain/repositories/OTPRepository';
 
-class GenerateOTP {
-  constructor(otpRepository) {
-    this.otpRepository = otpRepository;
-  }
+export class GenerateOTP {
+  constructor(private readonly otpRepository: IOTPRepository) {}
 
-  execute(orderId, validityMinutes = 15) {
+  execute(orderId: string, validityMinutes: number = 15): string {
     // Generate random 4-6 digit OTP
     const digits = Math.floor(Math.random() * 3) + 4; // 4, 5, or 6 digits
     const maxValue = Math.pow(10, digits) - 1;
@@ -26,5 +25,3 @@ class GenerateOTP {
     return code;
   }
 }
-
-module.exports = GenerateOTP;
