@@ -26,3 +26,5 @@ claude mcp add linear cmd /c npx mcp-remote https://mcp.linear.app/sse
 Added stdio MCP server linear with command: cmd /c npx mcp-remote https://mcp.linear.app/sse to local config File modified: C:\Users\User\.claude.json [project: D:\DesarrolloGuiadoPorIA\project1]
 
 claude mcp get linear
+
+https://linear.app/spotlight7/issue/SPO-10/implementar-validacion-segura-con-otp-para-entrega-de-pedidos
